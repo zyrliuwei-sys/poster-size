@@ -14,7 +14,7 @@ import {
 import { toast } from 'sonner';
 
 import { useSession } from '@/core/auth/client';
-import { useRouter } from '@/core/i18n/navigation';
+import { Link, useRouter } from '@/core/i18n/navigation';
 import { apiGet, apiPost } from '@/lib/api-client';
 import { m } from '@/paraglide/messages.js';
 
@@ -238,7 +238,18 @@ export function PosterSizeFinder({
                 </div>
                 <div className="ps-size-card-body">
                   <div>
-                    <h3>{item.name}</h3>
+                    <h3>
+                      {item.slug === '24x36' ? (
+                        <Link
+                          href="/24x36-print-size"
+                          className="underline decoration-dotted underline-offset-4 hover:decoration-solid"
+                        >
+                          {item.name}
+                        </Link>
+                      ) : (
+                        item.name
+                      )}
+                    </h3>
                     <p>
                       {item.width} × {item.height} {item.unit}
                     </p>
@@ -273,7 +284,18 @@ export function PosterSizeFinder({
             <tbody>
               {items.map((item) => (
                 <tr key={`table-${item.id}`}>
-                  <th scope="row">{item.name}</th>
+                  <th scope="row">
+                    {item.slug === '24x36' ? (
+                      <Link
+                        href="/24x36-print-size"
+                        className="underline decoration-dotted underline-offset-4 hover:decoration-solid"
+                      >
+                        {item.name}
+                      </Link>
+                    ) : (
+                      item.name
+                    )}
+                  </th>
                   <td>
                     {item.width} × {item.height} {item.unit}
                   </td>

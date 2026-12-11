@@ -1,8 +1,13 @@
-import { createFileRoute, notFound } from '@tanstack/react-router';
+import { createFileRoute, notFound, redirect } from '@tanstack/react-router';
 
 import { envConfigs } from '@/config';
 import { socialMeta } from '@/lib/seo';
-import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
+import {
+  getLocale,
+  locales,
+  localizeHref,
+  localizeUrl,
+} from '@/paraglide/runtime.js';
 import {
   getPosterDetailCopy,
   PosterSizeDetail,
@@ -17,6 +22,12 @@ function isPosterDetailSlug(value: string): value is (typeof SLUGS)[number] {
 export const Route = createFileRoute('/poster-sizes/$slug')({
   loader: ({ params }) => {
     if (!isPosterDetailSlug(params.slug)) throw notFound();
+    if (params.slug === '24x36') {
+      throw redirect({
+        href: localizeHref('/24x36-print-size'),
+        statusCode: 301,
+      });
+    }
     return { locale: getLocale(), slug: params.slug };
   },
   head: ({ loaderData }) => {

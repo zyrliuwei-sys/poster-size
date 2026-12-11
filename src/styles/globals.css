@@ -5,6 +5,7 @@
 @import './poster-showcase.css';
 @import './calendar-2027.css';
 @import './footer-badges.css';
+@import './print-size-24x36.css';
 
 @custom-variant dark (&:is(.dark *));
 

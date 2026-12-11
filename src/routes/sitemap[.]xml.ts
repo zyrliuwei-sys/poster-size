@@ -13,7 +13,7 @@ export const STATIC_PATHS = [
   ...Object.values(ROOM_PATHS),
   '/size-guide',
   '/poster-sizes/18x24',
-  '/poster-sizes/24x36',
+  '/24x36-print-size',
   '/poster-generator',
   '/printable-2027-calendar',
   '/pricing',

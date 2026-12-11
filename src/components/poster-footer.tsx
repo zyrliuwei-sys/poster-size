@@ -19,6 +19,7 @@ export function PosterFooter() {
           className="ps-footer-links"
         >
           <Link href="/size-guide">{m['poster.footer.browse']()}</Link>
+          <Link href="/24x36-print-size">{m['print24.footer_link']()}</Link>
           <Link href="/printable-2027-calendar">
             {m['calendar2027.footer_link']()}
           </Link>
