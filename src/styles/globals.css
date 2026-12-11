@@ -1678,6 +1678,7 @@ body {
 
   .ps-nav-wrap {
     position: sticky;
+    --ps-nav-height: 48px;
     top: 0;
     z-index: 40;
     border-bottom: 1px solid
@@ -1689,7 +1690,7 @@ body {
   .ps-nav {
     display: flex;
     width: min(100%, var(--ps-content-width));
-    height: 48px;
+    height: var(--ps-nav-height);
     align-items: center;
     gap: 1rem;
     margin: 0 auto;
@@ -2509,7 +2510,7 @@ body {
     }
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1080px) {
     .ps-nav-links,
     .ps-nav-actions {
       display: none;
@@ -2523,6 +2524,8 @@ body {
     .ps-mobile-panel {
       display: grid;
       gap: 0.2rem;
+      max-height: calc(100dvh - var(--ps-nav-height) - 1px);
+      overflow-y: auto;
       padding: 0.8rem var(--ps-page-gutter) 1rem;
       border-top: 1px solid var(--ps-rule);
       background: color-mix(in oklab, var(--ps-paper) 92%, transparent);
@@ -2546,7 +2549,9 @@ body {
       justify-self: start;
       color: var(--ps-ink-soft);
     }
+  }
 
+  @media (max-width: 960px) {
     .ps-hero {
       grid-template-columns: 1fr;
     }

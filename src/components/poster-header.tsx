@@ -34,6 +34,7 @@ export function PosterHeader() {
             {m['poster.nav.calendar']()}
           </Link>
           <Link href="/size-guide">{m['poster.nav.browse']()}</Link>
+          <Link href="/24x36-print-size">{m['poster.nav.print_24x36']()}</Link>
           <Link href="/settings/favorites">{m['poster.nav.favorites']()}</Link>
         </nav>
 
@@ -97,6 +98,9 @@ export function PosterHeader() {
           </Link>
           <Link href="/size-guide" onClick={() => setMobileOpen(false)}>
             {m['poster.nav.browse']()}
+          </Link>
+          <Link href="/24x36-print-size" onClick={() => setMobileOpen(false)}>
+            {m['poster.nav.print_24x36']()}
           </Link>
           <Link href="/settings/favorites" onClick={() => setMobileOpen(false)}>
             {m['poster.nav.favorites']()}

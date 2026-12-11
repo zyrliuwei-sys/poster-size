@@ -279,7 +279,7 @@ export function PrintSize24x36Block() {
           </div>
         </section>
 
-        <div className="p24-guide-layout">
+        <div className="p24-article-layout">
           <aside className="p24-contents">
             <h2>{m['print24.contents']()}</h2>
             <nav aria-label={m['print24.contents']()}>
